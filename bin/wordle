@@ -75,7 +75,11 @@ module Wordle
     end
 
     def winners
-      @winners ||= Set.new(results_log.reject(&:empty?).map(&:split).map(&:last))
+      @winners ||= Set.new(results_log
+        .reject(&:empty?)
+        .map(&:split)
+        .select { _1.all? { |w| w.length == 5 } }
+        .map(&:last))
     end
 
     def losers
